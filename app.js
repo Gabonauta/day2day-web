@@ -68,29 +68,26 @@ async function openPlanner(){
  load();refreshAlerts();
 }
 function authLock(on){
- authBusy=on;$('login').disabled=on;$('signup').disabled=on;
+ authBusy=on;$('login').disabled=on;
 }
-async function submitAuth(mode){
+async function submitAuth(){
  if(authBusy||!$('authForm').reportValidity())return;
  const email=$('email').value.trim(),password=$('password').value;
- if(mode==='signup'&&password.length<8){status('authStatus','Usa al menos 8 caracteres en la contraseña.');return}
- authLock(true);status('authStatus',mode==='signup'?'Creando cuenta…':'Iniciando sesión…');
+ authLock(true);status('authStatus','Iniciando sesión…');
  try{
   const gen=sessionVersion;
-  const path=mode==='signup'?'signup?redirect_to='+encodeURIComponent(new URL('./',location.href).href):'token?grant_type=password';
-  const r=await auth(path,{email,password});
+  const r=await auth('token?grant_type=password',{email,password});
   if(r.status>=400)throw Error(r.data.error_code==='email_not_confirmed'?'Confirma tu correo antes de entrar.':
     r.status===429?'Demasiados intentos. Espera un momento y vuelve a probar.':
-    mode==='signup'?'No se pudo crear la cuenta o enviar la confirmación. Contacta a quien administra el planificador.':'No se pudo iniciar sesión. Revisa tu correo y contraseña.');
+    'No se pudo iniciar sesión. Revisa tu correo y contraseña.');
   $('password').value='';
   if(gen!==sessionVersion)return;
-  if(!r.data.access_token){status('authStatus','Revisa tu correo para confirmar la cuenta y luego inicia sesión aquí.');return}
+  if(!r.data.access_token||!r.data.refresh_token)throw Error('No se recibió una sesión válida. Intenta nuevamente.');
   setSession(r.data,gen);
   await openPlanner();
  }catch(e){status('authStatus',e.message)}finally{authLock(false)}
 }
-$('authForm').onsubmit=e=>{e.preventDefault();submitAuth('login')};
-$('signup').onclick=()=>submitAuth('signup');
+$('authForm').onsubmit=e=>{e.preventDefault();submitAuth()};
 $('logout').onclick=()=>{
  const access=session?.access_token;showAuth('');
  if(access)auth('logout?scope=local',undefined,access).catch(()=>{});
