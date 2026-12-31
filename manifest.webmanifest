@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Day2day · Planificador compartido",
+  "short_name": "Day2day",
+  "description": "Organiza la semana y comparte actividades.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f7f4",
+  "theme_color": "#143b35",
+  "icons": [
+    {
+      "src": "icons/day2day-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/day2day-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/day2day-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
