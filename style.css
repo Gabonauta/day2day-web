@@ -4,3 +4,11 @@
 .authCard{max-width:30rem;margin:0 auto;background:white;border-radius:1rem;padding:1.25rem}
 .authCard form{display:grid;gap:.8rem}
 .authCard h2{margin:0}
+
+/* Header actions must not inherit the white heading text. */
+.top > .topActions{justify-content:flex-end}
+.top > .topActions button{color:#143b35;background:#fff;border-color:#d7e5df}
+.top > .topActions button:hover,.top > .topActions button:active{color:#143b35;background:#e7f3ed;border-color:#a4ded0}
+.top > .topActions button:focus-visible{outline-color:var(--sun)}
+.top > .topActions #installApp{color:#172f2b;background:var(--sun);border-color:var(--sun)}
+.top > .topActions #installApp:hover,.top > .topActions #installApp:active{color:#172f2b;background:#ffe7b2;border-color:#ffe7b2}
